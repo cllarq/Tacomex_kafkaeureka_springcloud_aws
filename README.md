@@ -31,7 +31,7 @@ Plataforma distribuida de gestión y preparación de pedidos construida con **Ja
 * **Microservicios:** Spring Cloud Netflix Eureka, Spring Cloud Gateway MVC (`lb://`)
 * **Seguridad:** Spring Security, Stateless JWT (`OncePerRequestFilter`, `JJWT`)
 * **Mensajería Asíncrona:** Apache Kafka (KRaft mode) + Kafka UI
-* **Base de Datos:** PostgreSQL 16 + Spring Data JPA
+* **Base de Datos:** PostgreSQL 16 + Spring Data JPA + Hibernate
 * **Contenedores y Orquestación:** Docker (Multi-stage builds), Docker Compose, Kubernetes (`Deployments`, `Services`, `LoadBalancer`)
 
 ## 🚀 Opción 1: Ejecutar todo con Docker Compose
