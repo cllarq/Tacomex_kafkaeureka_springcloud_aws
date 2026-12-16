@@ -34,7 +34,7 @@ pipeline {
                             ./mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
                               -Dsonar.projectKey=tacomex-order-service \
                               -Dsonar.projectName='tacomex-order-service' \
-                              -Dsonar.host.url=http://docker.internal \
+                              -Dsonar.host.url=http://host.docker.internal:9000 \
                               -Dsonar.token=$SONAR_TOKEN
                         '''
                     }
