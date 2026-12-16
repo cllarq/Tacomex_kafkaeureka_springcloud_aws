@@ -26,7 +26,23 @@ pipeline {
             }
         }
 
-        stage('4. Empaquetar JAR (Entrega Continua)') {
+        stage('4. Análisis de Calidad (SonarQube)') {
+            steps {
+                dir('order-service') {
+                    withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+                        sh '''
+                            ./mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                              -Dsonar.projectKey=tacomex-order-service \
+                              -Dsonar.projectName='tacomex-order-service' \
+                              -Dsonar.host.url=http://docker.internal \
+                              -Dsonar.token=$SONAR_TOKEN
+                        '''
+                    }
+                }
+            }
+        }
+
+        stage('5. Empaquetar JAR (Entrega Continua)') {
             steps {
                 echo 'Generando archivo .jar de producción...'
                 dir('order-service') {
